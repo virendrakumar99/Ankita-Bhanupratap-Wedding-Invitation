@@ -119,7 +119,7 @@ window.invitation = {
     },
     "groomHome": {
       "name": "Rose Apartment",
-      "address": "Flat No. 403, Rose Apartment, Abhishek Florida, Bopale Road, Hari Om Nagar, Near Sai Mandir, Shelu Road, Neral East, Karjat, Raigad – 410101"
+      "address": "Flat No. 403, Rose Apartment, Abhishek Florida, Hari Om Nagar, Near Sai Mandir, Bopale Road, Neral East, Karjat, Raigad - 410101"
     },
     "lawn": {
       "name": "Mohan Green Meadows Marriage Lawn",
