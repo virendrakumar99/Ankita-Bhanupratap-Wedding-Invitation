@@ -130,6 +130,7 @@ function scrollCard(entry, isFamily = false) {
   const sheet = make('div', 'sheet');
   sheet.append(make('h2', '', entry.name));
   entry.lines.forEach(line => sheet.append(make('p', '', line)));
+  if (entry.venue) sheet.append(make('p', '', data.venues[entry.venue].address));
   if (entry.phones) {
     const contacts = make('p', 'contacts');
     entry.phones.forEach(phone => {
@@ -418,6 +419,8 @@ data.events.forEach((event, index) => {
   const address = location.address.includes(location.name)
     ? location.address
     : `${location.name}, ${location.address}`;
+  const venueName = location.label || location.name;
+  const venueAddress = location.label ? `${location.label}, ${address}` : address;
   const card = make('article', 'event fade');
   const details = make('div', 'event-details');
   const venue = make('div', 'venue');
@@ -428,10 +431,10 @@ data.events.forEach((event, index) => {
   pin.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
   pin.target = '_blank';
   pin.rel = 'noopener noreferrer';
-  pin.setAttribute('aria-label', `Open ${location.name} in Google Maps for ${event.name}`);
+  pin.setAttribute('aria-label', `Open ${venueName} in Google Maps for ${event.name}`);
   pin.title = 'Open in Google Maps';
   pin.append(picture('location.svg'));
-  venue.append(make('p', '', address), pin);
+  venue.append(make('p', '', venueAddress), pin);
 
   const date = make('time', '', dateLabel(event.date, true));
   date.dateTime = event.date;

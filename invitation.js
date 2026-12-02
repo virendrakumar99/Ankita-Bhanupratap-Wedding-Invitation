@@ -9,18 +9,18 @@ window.invitation = {
     {
       "name": "Ankita",
       "lines": [
-        "Daughter of Shri Gulab Gaud & Smt. Poonam Gaud",
-        "Granddaughter of Late Shri Jairam Ramdas Gaud & Smt. Sita devi Gaud",
+        "Daughter of Shri Gulab Goud & Smt. Poonam Goud",
+        "Granddaughter of Late Shri Jairam Ramdas Goud & Smt. Sita devi Goud",
         "Room No. 5, Om Sai Siddhi Chawl, Digha, Navi Mumbai – 400708"
       ]
     },
     {
       "name": "Bhanupratap",
       "lines": [
-        "Son of Shri Lalmani Maurya & Smt. Nita Maurya",
-        "Grandson of Late Shri Ramsukh Maurya & Smt. Maharaj Maurya",
-        "Flat No. 403, Rose Apartment, Abhishek Classic, Hari Om Nagar, Near Sai Mandir, Shelu Road, Neral East, Karjat, Raigad – 410101"
-      ]
+        "Son of Shri Lalmani Mourya & Smt. Nisha Mourya",
+        "Grandson of Late Shri Ramsukh Mourya & Smt. Maharana Mourya"
+      ],
+      "venue": "groomHome"
     }
   ],
   "weddingDate": "2026-12-10",
@@ -48,6 +48,13 @@ window.invitation = {
     }
   ],
   "events": [
+    {
+      "name": "Engagement",
+      "date": "2026-12-07",
+      "time": "17:30",
+      "venue": "groomHome",
+      "art": "engagement.png"
+    },
     {
       "name": "Mehendi",
       "date": "2026-12-08",
@@ -110,6 +117,11 @@ window.invitation = {
       "name": "Om Sai Siddhi Chawl",
       "address": "Room No. 5, Bali Nagar, Om Sai Siddhi Chawl, Digha, Navi Mumbai – 400708"
     },
+    "groomHome": {
+      "name": "Rose Apartment",
+      "label": "Groom’s home",
+      "address": "Flat No. 403, Rose Apartment, Abhishek Florida, Bopale Road, Hari Om Nagar, Near Sai Mandir, Shelu Road, Neral East, Karjat, Raigad – 410101"
+    },
     "lawn": {
       "name": "Mohan Green Meadows Marriage Lawn",
       "address": "Kamba Village, Kalyan-Murbad Road"
@@ -119,7 +131,7 @@ window.invitation = {
     {
       "name": "Host (Preshak)",
       "lines": [
-        "Gulab Jayram Gaud",
+        "Gulab Jairam Goud",
         "Room No. 5, Om Sai Siddhi Chawl, Bali Nagar, Near Mukund Company, Digha, Navi Mumbai – 400708"
       ],
       "phones": [
