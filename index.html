@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a021e">
+  <title>Ankita &amp; Bhanupratap · Wedding Invitation</title>
+  <link rel="icon" href="assets/_ganesha.svg">
+  <link rel="stylesheet" href="invitation.css">
+  <script defer src="invitation.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="sealed">
+  <button type="button" id="music" class="music" aria-label="Play music" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M3 9h4l5-5v16l-5-5H3z"/>
+      <path class="music-indicator" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" d="m16 9 6 6m0-6-6 6"/>
+    </svg>
+  </button>
+  <div id="gate">
+    <div class="backflap first" aria-hidden="true"></div>
+    <div class="backflap second" aria-hidden="true"></div>
+    <div class="door first" aria-hidden="true"></div>
+    <div class="door second" aria-hidden="true"></div>
+    <div class="band">
+      <div class="blessing">
+        <img data-art="ganesha" alt="">
+        <h2 lang="sa" id="invocation"></h2>
+        <img class="blessing-divider" data-art="flourish" alt="">
+        <p id="welcome"></p>
+        <button type="button" id="open" class="plaque">Tap to open</button>
+      </div>
+    </div>
+  </div>
+  <main inert>
+    <section class="hero" aria-label="The couple">
+      <img class="scene" fetchpriority="high" alt="Floral mandap at dusk">
+      <div class="scene-motion" aria-hidden="true">
+        <svg width="0" height="0" class="bird-shapes" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <path id="bird-body" d="M5 19 17 17C22 13 29 12 34 13c3 0 4-3 8-3 3 0 4 2 7 2l-5 2c-2 3-6 3-9 4-5 4-12 5-18 3z"/>
+            <path id="bird-near-wing" d="M30 16C25 13 20 8 13 7 8 6 4 6 1 8c7 1 10 4 13 7 4 4 8 5 13 4z"/>
+            <path id="bird-far-wing" d="M30 16c-4-5-7-11-14-14 7 0 12 4 16 10l1 3z"/>
+          </defs>
+        </svg>
+        <div class="flock">
+          <svg class="bird" viewBox="0 0 50 35">
+            <use class="far-wing" href="#bird-far-wing"/>
+            <use href="#bird-body"/>
+            <use class="near-wing" href="#bird-near-wing"/>
+          </svg>
+        </div>
+        <div class="water-drop foreground-ripple"><i></i><i></i><i></i><i></i></div>
+        <div class="water-drop"><i></i><i></i></div>
+        <div class="water-drop"><i></i><i></i></div>
+        <div class="water-drop"><i></i><i></i></div>
+        <div class="water-drop"><i></i><i></i></div>
+        <div class="water-drop"><i></i><i></i></div>
+      </div>
+      <h1 tabindex="-1"></h1>
+      <a class="cue" href="#families">Scroll down<span aria-hidden="true">⌄</span></a>
+    </section>
+    <section class="scrolls" id="families" aria-label="The families"></section>
+    <section class="date" aria-label="Wedding date">
+      <img class="lotus" data-art="lotus" loading="lazy" alt="">
+      <div class="windows"></div>
+      <div class="date-action">
+        <button type="button" class="plaque" id="reveal">Reveal the Date</button>
+        <span id="save-date" role="status"></span>
+      </div>
+    </section>
+    <section class="pavilion" aria-label="Wedding garden">
+      <img data-art="pavilion" loading="lazy" alt="A fountain in the palace courtyard">
+    </section>
+    <section class="gallery" aria-label="Our story in pictures">
+      <img class="gallery-divider" data-art="galleryDivider" alt="" loading="lazy">
+      <div class="track" tabindex="0" role="group" aria-label="Photo frames"></div>
+      <div class="swipe">
+        <button type="button" id="prev" aria-label="Previous frame">❮❮❮</button>
+        <button type="button" id="gallery-motion" aria-label="Pause gallery movement">Pause</button>
+        <button type="button" id="next" aria-label="Next frame">❯❯❯</button>
+      </div>
+    </section>
+    <section class="ceremonies">
+      <h2>Ceremonies</h2>
+      <div id="events"></div>
+    </section>
+    <section class="scrolls" id="notes" aria-label="Host and contact details"></section>
+  </main>
+</body>
+</html>
