@@ -10,7 +10,7 @@ window.invitation = {
       "name": "Ankita",
       "lines": [
         "Daughter of Shri Gulab Goud & Smt. Poonam Goud",
-        "Granddaughter of Late Shri Jairam Ramdas Goud & Smt. Sita devi Goud",
+        "Granddaughter of Late Shri Jairam Ramdas Kahar & Smt. Sita Devi Kahar",
         "Room No. 5, Om Sai Siddhi Chawl, Digha, Navi Mumbai – 400708"
       ]
     },
