@@ -227,6 +227,43 @@ h1,h2,h3,p,figure {margin:0}
   .sheet p {font-size:clamp(15px,4.1vw,21px)}
 }
 
+/* Mobile Patra: move the roller on a compositor layer instead of animating top. */
+@media (max-width: 900px) and (pointer: coarse) {
+  #families .scroll {
+    filter: none;
+  }
+  #families .sheet {
+    will-change: clip-path;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    box-shadow: 0 8px 16px #4d142633;
+  }
+  #families .roller.lower,
+  #families .scroll.shown .roller.lower {
+    top: 9.4cqw;
+    bottom: 0;
+    height: auto;
+    background-position: center bottom;
+    background-size: 87% 9.5cqw;
+    pointer-events: none;
+    transition: transform 1.65s ease-in-out;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  #families .roller.lower {
+    transform: translate3d(0, calc(-100% + 9.5cqw), 0);
+  }
+  #families .scroll.shown .roller.lower {
+    transform: translate3d(0, 0, 0);
+  }
+  #families .roller.lower::before,
+  #families .roller.lower::after {
+    top: auto;
+    bottom: 0;
+    height: 9.5cqw;
+  }
+}
+
 /* Wedding date and garden */
 .date {
   position:relative;
