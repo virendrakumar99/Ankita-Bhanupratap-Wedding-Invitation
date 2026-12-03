@@ -369,6 +369,7 @@ h1,h2,h3,p,figure {margin:0}
 .paused .frame {animation-play-state:paused}
 .swipe {text-align:center;font:italic 21px Cormorant,serif}
 .swipe button {padding:12px;background:transparent;font-size:14px}
+.swipe-hint {display:none}
 @media (orientation:portrait) {
   .gallery {padding:12vw 0}
   .gallery-divider {width:80%}
@@ -384,8 +385,18 @@ h1,h2,h3,p,figure {margin:0}
     aspect-ratio:auto;
     scroll-snap-stop:always;
   }
-  .track .frame[aria-hidden="true"] {display:none}
   .track .frame.wide {height:min(60vw,64svh)}
+  .swipe {
+    display:grid;
+    grid-template-columns:auto auto auto;
+    justify-content:center;
+    justify-items:center;
+    align-items:center;
+    column-gap:8px;
+  }
+  .swipe button {min-height:44px}
+  .swipe-hint {display:block}
+  #gallery-motion {grid-row:2;grid-column:1/-1}
 }
 
 /* Ceremony cards and venue links */

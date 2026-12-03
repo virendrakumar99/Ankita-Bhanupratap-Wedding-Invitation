@@ -244,24 +244,42 @@ revealDate.onclick = async () => {
 const gallery = $('.gallery');
 const track = $('.track');
 const mobileGallery = matchMedia('(max-width: 760px)');
-data.story.forEach(item => {
+const originals = data.story.map(item => {
   const frame = make('figure', item.wide ? 'frame wide' : 'frame');
   frame.append(picture(item.photo, item.alt, true, path => path));
-  track.append(frame);
+  return frame;
 });
+track.append(...originals);
 
+const frameCenter = frame => frame.offsetLeft + frame.offsetWidth / 2;
+const trackCenter = () => track.scrollLeft + track.clientWidth / 2;
+function centerFrame(frame, behavior = 'instant') {
+  track.scrollTo({ left: frameCenter(frame) - track.clientWidth / 2, behavior });
+}
+function closestFrame() {
+  const center = trackCenter();
+  return [...track.children].reduce((closest, frame) => (
+    !closest || Math.abs(frameCenter(frame) - center) < Math.abs(frameCenter(closest) - center)
+      ? frame
+      : closest
+  ), null);
+}
 function slide(direction) {
+  normalizeMobileLoop();
   pullFrames(-direction * 65);
-  const frames = [...track.children].filter(frame => frame.offsetWidth);
-  const center = track.scrollLeft + track.clientWidth / 2;
-  const centers = frames.map(frame => frame.offsetLeft + frame.offsetWidth / 2);
-  const reachable = centers.filter(position => direction * (position - center) > 4);
+  const frames = [...track.children];
+  const behavior = reduce.matches ? 'instant' : 'smooth';
+  if (mobileGallery.matches) {
+    const current = frames.indexOf(closestFrame());
+    const target = frames[current + direction];
+    if (target) centerFrame(target, behavior);
+    return;
+  }
+  const center = trackCenter();
+  const reachable = frames.filter(frame => direction * (frameCenter(frame) - center) > 4);
   const target = direction > 0 ? reachable[0] : reachable.at(-1);
-  const edge = direction > 0 ? track.scrollWidth : 0;
-  track.scrollTo({
-    left: target == null ? edge : target - track.clientWidth / 2,
-    behavior: reduce.matches ? 'instant' : 'smooth'
-  });
+  if (target) centerFrame(target, behavior);
+  else track.scrollTo({ left: direction > 0 ? track.scrollWidth : 0, behavior });
 }
 $('#prev').onclick = () => slide(-1);
 $('#next').onclick = () => slide(1);
@@ -269,6 +287,7 @@ $('#next').onclick = () => slide(1);
 let drag = null;
 track.addEventListener('pointerdown', event => {
   if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  normalizeMobileLoop();
   drag = { x: event.clientX, offset: track.scrollLeft };
   track.setPointerCapture(event.pointerId);
   track.classList.add('dragging');
@@ -282,18 +301,43 @@ track.addEventListener('pointermove', event => {
 track.addEventListener('lostpointercapture', () => {
   drag = null;
   track.classList.remove('dragging');
+  scheduleLoopCheck();
 });
 
-const originals = [...track.children];
-for (const frame of originals) {
+let leadingCopy;
+let trailingCopy;
+let copies = [];
+let cycle = 0;
+let pendulums = [];
+function cloneFrame(frame) {
   const copy = frame.cloneNode(true);
   copy.setAttribute('aria-hidden', 'true');
-  track.append(copy);
+  return copy;
 }
-// The displacement of the frame lags behind motion at its suspension point.
-let pendulums = [...track.children].map((frame, index) => ({
-  frame, angle: 0, speed: 0, stiffness: 44 + (index % originals.length) * 3
-}));
+function rebuildGalleryLoop(selected = originals[0]) {
+  copies.forEach(copy => copy.remove());
+  originals.forEach(frame => frame.style.removeProperty('rotate'));
+  leadingCopy = trailingCopy = undefined;
+  copies = [];
+  if (originals.length > 1) {
+    if (mobileGallery.matches) {
+      leadingCopy = cloneFrame(originals.at(-1));
+      trailingCopy = cloneFrame(originals[0]);
+      copies = [leadingCopy, trailingCopy];
+      track.prepend(leadingCopy);
+      track.append(trailingCopy);
+    } else {
+      copies = originals.map(cloneFrame);
+      track.append(...copies);
+    }
+  }
+  // The displacement of each frame lags behind motion at its suspension point.
+  pendulums = [...track.children].map((frame, index) => ({
+    frame, angle: 0, speed: 0, stiffness: 44 + (index % originals.length) * 3
+  }));
+  measureGallery();
+  if (selected) centerFrame(selected);
+}
 function pullFrames(dx) {
   if (!dx || reduce.matches || paused) return;
   for (const p of pendulums) {
@@ -302,7 +346,25 @@ function pullFrames(dx) {
 }
 
 let lastTouch;
+let loopTimer;
+function normalizeMobileLoop() {
+  if (!leadingCopy || drag || lastTouch) return;
+  const center = trackCenter();
+  const tolerance = track.clientWidth * .1;
+  // Swaying frames can snap slightly off their untransformed center.
+  // At the edge the copy matches the real photo, so resetting causes no visible jump.
+  if (Math.abs(frameCenter(leadingCopy) - center) < tolerance) centerFrame(originals.at(-1));
+  else if (Math.abs(frameCenter(trailingCopy) - center) < tolerance) centerFrame(originals[0]);
+}
+function scheduleLoopCheck() {
+  if (!mobileGallery.matches) return;
+  clearTimeout(loopTimer);
+  loopTimer = setTimeout(normalizeMobileLoop, 150);
+}
+track.addEventListener('scrollend', normalizeMobileLoop);
+track.addEventListener('scroll', scheduleLoopCheck, { passive: true });
 track.addEventListener('touchstart', event => {
+  normalizeMobileLoop();
   lastTouch = event.touches[0];
 }, { passive: true });
 track.addEventListener('touchmove', event => {
@@ -314,6 +376,12 @@ track.addEventListener('touchmove', event => {
   }
   lastTouch = touch;
 }, { passive: true });
+for (const type of ['touchend', 'touchcancel']) {
+  track.addEventListener(type, event => {
+    lastTouch = event.touches[0];
+    if (!lastTouch) scheduleLoopCheck();
+  }, { passive: true });
+}
 track.addEventListener('wheel', event => {
   pullFrames(-(event.deltaX || (event.shiftKey ? event.deltaY : 0)));
 }, { passive: true });
@@ -335,27 +403,30 @@ function settleFrames(dt) {
     p.frame.style.rotate = p.angle.toFixed(3) + 'deg';
   }
 }
-let cycle = 0;
 function measureGallery() {
-  cycle = mobileGallery.matches || originals.length < 2
-    ? 0
-    : track.children[originals.length].offsetLeft - originals[0].offsetLeft;
+  cycle = !mobileGallery.matches && copies.length
+    ? frameCenter(copies[0]) - frameCenter(originals[0])
+    : 0;
 }
 track.addEventListener('error', event => {
   if (!(event.target instanceof HTMLImageElement)) return;
   const source = event.target.getAttribute('src');
   const index = originals.findIndex(frame => frame.firstElementChild.getAttribute('src') === source);
   if (index < 0) return;
-  const copy = track.children[originals.length + index];
+  const selectedSource = closestFrame()?.firstElementChild.getAttribute('src');
   const [frame] = originals.splice(index, 1);
   frame.remove();
-  copy?.remove();
-  pendulums = pendulums.filter(p => p.frame.parentNode === track);
-  measureGallery();
+  const selected = originals.find(item => item.firstElementChild.getAttribute('src') === selectedSource);
+  rebuildGalleryLoop(selected || originals[Math.min(index, originals.length - 1)]);
   if (!originals.length) gallery.hidden = true;
 }, true);
+rebuildGalleryLoop();
 new ResizeObserver(measureGallery).observe(track);
-mobileGallery.addEventListener('change', measureGallery);
+mobileGallery.addEventListener('change', () => {
+  const source = closestFrame()?.firstElementChild.getAttribute('src');
+  const selected = originals.find(frame => frame.firstElementChild.getAttribute('src') === source);
+  rebuildGalleryLoop(selected);
+});
 let paused = reduce.matches;
 let visible = false;
 let animation = 0;
